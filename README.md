@@ -1,15 +1,21 @@
 # IP Scout
 
 Before you pay for a VPS, check whether its IP space is datacenter-flagged,
-proxy-listed, or geolocated somewhere else entirely. One command:
+proxy-listed, or geolocated somewhere else entirely. Example live lookup:
 
-```bash
-python -m ip_scout 108.61.219.200 104.156.230.107
-python -m ip_scout --json 108.61.219.200
+```console
+$ python -m ip_scout 108.61.219.200
+
+108.61.219.200  score 50/100
+  location : Los Angeles, United States
+  network  : AS20473 The Constant Company, LLC (Vultr Holdings, LLC)
+  flags    : hosting=True proxy=False
+  - Datacenter/hosting range: strict services (AI, streaming, banking) often flag these.
+  - Reverse DNS exposes the cloud provider: 108.61.219.200.vultrusercontent.com
 ```
 
-Output: location, ASN/operator, hosting & proxy flags, a 0-100 cleanliness
-score, and plain-language notes explaining every deduction.
+Captured from the live lookup on 2026-12-14; upstream IP metadata can change.
+For machine-readable output, run `python -m ip_scout --json 108.61.219.200`.
 
 ## Why
 VPS sales pages advertise locations and bandwidth, never IP reputation.
