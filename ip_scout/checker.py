@@ -40,6 +40,10 @@ def fetch(ip: str, timeout: float = 8.0) -> dict:
 
 
 def score(data: dict) -> Report:
+    for field_name in ("proxy", "hosting"):
+        if not isinstance(data.get(field_name), bool):
+            raise ValueError(f"lookup response is missing a boolean {field_name!r} field")
+
     r = Report(
         ip=data.get("query", ""),
         country=data.get("country", ""),
@@ -47,7 +51,7 @@ def score(data: dict) -> Report:
         isp=data.get("isp", ""),
         org=data.get("org", ""),
         asn=data.get("as", ""),
-        reverse=data.get("reverse", ""),
+        reverse=data.get("reverse") or "",
         is_proxy=bool(data.get("proxy")),
         is_hosting=bool(data.get("hosting")),
     )
