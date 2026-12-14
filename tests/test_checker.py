@@ -23,6 +23,20 @@ def test_clean_ip_scores_high():
     assert score(CLEAN).score >= 85
 
 
+def test_missing_query_is_rejected():
+    incomplete = CLEAN.copy()
+    del incomplete["query"]
+
+    with pytest.raises(ValueError, match="query"):
+        score(incomplete)
+
+
+@pytest.mark.parametrize("query", [None, "", "not-an-ip"])
+def test_invalid_query_is_rejected(query):
+    with pytest.raises(ValueError, match="query"):
+        score({**CLEAN, "query": query})
+
+
 @pytest.mark.parametrize("field", ["proxy", "hosting"])
 def test_missing_scoring_flag_is_rejected(field):
     incomplete = CLEAN.copy()

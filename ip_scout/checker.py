@@ -40,12 +40,20 @@ def fetch(ip: str, timeout: float = 8.0) -> dict:
 
 
 def score(data: dict) -> Report:
+    query = data.get("query")
+    if not isinstance(query, str) or not query:
+        raise ValueError("lookup response is missing a non-empty 'query' field")
+    try:
+        ipaddress.ip_address(query)
+    except ValueError as exc:
+        raise ValueError("lookup response has an invalid 'query' IP address") from exc
+
     for field_name in ("proxy", "hosting"):
         if not isinstance(data.get(field_name), bool):
             raise ValueError(f"lookup response is missing a boolean {field_name!r} field")
 
     r = Report(
-        ip=data.get("query", ""),
+        ip=query,
         country=data.get("country", ""),
         city=data.get("city", ""),
         isp=data.get("isp", ""),
